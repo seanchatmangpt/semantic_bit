@@ -1,10 +1,10 @@
 mod access;
-mod status8;
 mod condition8;
+mod status8;
 
 use access::{AccessAttempt, AccessCondition, AccessField};
-use status8::{Status8Field, Presence as StatusPresence};
-use condition8::{Condition8Field};
+use condition8::Condition8Field;
+use status8::{Presence as StatusPresence, Status8Field};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 fn main() {
@@ -46,21 +46,21 @@ fn main() {
     match condition {
         AccessCondition::Grant => {
             println!("\n[ADMISSION] Access GRANTED.");
-            
+
             // 3. Map to Decided Condition (Condition8)
             let decided = Condition8Field::empty().with(Condition8Field::OK);
             println!("[CONDITION] Decided Outcome: {:#010b} (OK)", decided.raw());
-            
+
             // 4. Receipt
             let receipt = attempt.receipt(1);
             println!("\n[RECEIPT] Proof of Motion Emitted.");
             println!("     Badge: {}", receipt.badge_id);
             println!("     Raw Field: {:#010b}", receipt.access_raw);
-        },
+        }
         _ => {
             println!("\n[ADMISSION] Access DENIED.");
         }
     }
-    
+
     println!("\n[SUCCESS] Innovation complete: Meaning synchronized with Graph Law.");
 }

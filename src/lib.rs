@@ -4,17 +4,17 @@
 //! introduced in the book.
 
 pub mod access;
+pub mod channel;
+pub mod checkpoint;
+pub mod contract;
 pub mod control;
 pub mod dispatch;
-pub mod channel;
 pub mod journal;
-pub mod checkpoint;
 pub mod restart;
-pub mod contract;
 
-pub mod status8;
+pub mod cog8;
 pub mod condition_code8;
+pub mod construct8;
 pub mod operation64;
 pub mod relation64;
-pub mod cog8;
-pub mod construct8;
+pub mod status8;
